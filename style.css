@@ -1,0 +1,628 @@
+:root {
+    --rosa1: rgb(255, 203, 230);
+    --rosa2: rgb(255, 174, 216);
+    --rosa3: rgb(213, 121, 169);
+    --negro: rgb(26,26,25);
+    --blanco: #ffffff;
+
+    --espaciado-seccion: 40px;
+    --radio-borde: 25px;
+    --transicion-base: 0.4s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background:var(--blanco);
+    color: var(--negro);
+    font-family: 'Quicksand', sans-serif;
+    line-height: 1.4;
+}
+
+h1 {
+    font-family: "Sacramento", cursive;
+    font-weight: 400;
+    font-size: clamp(80px, 12vw, 120px);
+    color: var(--rosa2);
+    text-align: left;
+    margin: 40px 0;
+    line-height: 1.1;
+    text-shadow: 0 0 10px var(--rosa2);
+}
+
+h2 {
+    font-family: "Sniglet", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 40px;
+    color: var(--rosa2);
+}
+
+p{
+    margin-bottom: 20px;
+    font-weight: 500;
+    font-size: 20px;
+}
+
+a{
+    color: var(--rosa2);
+    text-decoration: none;
+    padding: 20px 24px;
+    border-radius: var(--radio-borde);
+    transition: all var(--transicion-base);
+    display: inline-block;
+    font-weight: 800;
+    text-shadow: 0 0 8px var(--rosa2);
+}
+
+a:hover{
+    background-color:var(--rosa1);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 20px var(--rosa3);
+}
+
+a:active{
+    transform: translateY(-1px);
+}
+
+a:focus-visible {
+    outline: 3px solid var(--rosa3);
+    outline-offset: 3px;
+}
+
+.logo-isidora{
+    font-family: "Sacramento", cursive;
+    font-weight: 400;
+    color: var(--rosa2);
+    font-size:50px;
+    text-shadow: 2px 2px 4px var(--rosa2);
+    letter-spacing: -1px;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    border-radius: 0;
+    display: inline-block;
+}
+
+.logo-isidora:hover {
+    background-color: transparent;
+    transform: none;
+    box-shadow: none;
+    text-shadow: 0 0 15px var(--rosa2);
+}
+
+.contenedor{
+    max-width: 1200px;
+    width: 90%;
+    margin: 0 auto;
+    padding: 20px 0;
+    overflow: hidden;
+}
+
+.contenedor-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    max-width: 1200px;
+    width: 90%;
+    margin: 0 auto;
+}
+
+nav ul{
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    flex-wrap: wrap;
+}
+
+nav ul li a {
+    position: relative;
+    padding: 8px 16px;
+    font-size: 14px;
+}
+
+nav ul li a::after{
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: rgb(255, 192, 228);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+nav ul li a:hover::after{
+    width: 80%;
+}
+
+.fila{
+    display: flex;
+    gap: 140px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 30px 0;
+}
+
+.fila-centrada {
+    justify-content: center;
+}
+
+.columna{
+    flex: 1;
+    min-width: 280px;
+}
+
+.columna-angosta {
+    max-width: 360px;
+    flex: 0 1 360px;
+}
+
+.fila-invertida {
+    flex-direction: row-reverse;
+}
+
+img{
+    box-shadow: 0 8px 20px var(--rosa1),
+    0 0 40px var(--rosa2);
+    display: block;
+    width: 85%;
+    height: auto;
+    margin: 20px auto;
+    border-radius: 15px;
+    transition: all var(--transicion-base), box-shadow var(--transicion-base);
+}
+
+img:hover{
+    transform: scale(1.05) rotate(1deg);
+    box-shadow: 0 0 40px var(--rosa2);
+}
+
+header{
+    background-image: url(../img/header.jpg);
+    background-size: cover;
+    background-position: center;
+    min-height: 160px;
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+#home, #sobremi, #favoritos, #portafolio, #videos, #contacto{
+    margin: var(--espaciado-seccion) auto;
+    max-width: 1200px;
+    width: 90%;
+    border-radius: var(--radio-borde);
+    background: white;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 40px var(--rosa1);
+    padding: 0px;
+    overflow: hidden;
+}
+
+.separador {
+    margin-top: 60px;
+}
+
+.carrusel{
+    position: relative;
+    border-radius: 20px;
+    overflow: visible;
+    margin-left: -40px;
+    margin-right: -40px;
+    width: calc(100% + 80px);
+}
+
+.carrusel__viewport {
+    display: flex;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    border-radius: 20px;
+}
+
+.carrusel__viewport::-webkit-scrollbar {
+    display: none;
+}
+
+.carrusel__slide {
+    position: relative;
+    min-width: 100%;
+    height: 0;
+    padding-bottom: 150%;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    overflow: visible;
+}
+
+.carrusel__slide img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0;
+    box-shadow: none; 
+    transition: transform 0.5s ease;
+}
+
+.carrusel__prev,
+.carrusel__sig {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: var(--rosa1);
+    
+    text-decoration: none;
+    font-size: 0;
+    box-shadow: 0 0 15px var(--rosa2);
+    transition: 0.3s;
+    z-index: 10;
+    padding: 0;
+}
+
+.carrusel__prev {
+    left: 30px;
+}
+.carrusel__sig{
+    right: 30px;
+}
+
+.carrusel__prev::before{
+    content: "←";
+    color: white;
+    font-size: 22px;
+    display: block;
+}
+
+.carrusel__sig::before{
+    content: "→";
+    color: white;
+    font-size: 22px;
+    display: block;
+}
+
+.carrusel__slide--video {
+    background: var(--negro);
+    display: block;
+}
+
+.carrusel__slide--video video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.carrusel__prev:hover, 
+.carrusel__sig:hover {
+    transform: translateY(-50%) scale(1.2);
+    box-shadow: 0 0 35px var(--rosa2);
+    background-color: var(--rosa2);
+}
+
+.carrusel__nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 0 40px;
+}
+
+.carrusel__nav a {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--rosa1);
+}
+
+.carrusel__nav a:hover {
+    background: var(--rosa2);
+    transform: scale(1.3);
+    box-shadow: none;
+}
+
+.ipod { 
+    background-color: var(--rosa1);
+    border-radius: 30px;
+    padding: 24px 20px 30px;
+    max-width: 320px;
+    margin: 0 auto;
+    box-shadow: 
+    0 0 3px var(--rosa1),
+    0 8px 30px rgba(255, 174, 216, 0.5),
+    inset 0 2px 4px rgba(255, 255, 255, 0.9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+}
+
+.ipod::before {
+    content: "isidora's ipod <3";
+    font-family: "Pixelify Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--rosa3);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.ipod__pantalla {
+    background: rgb(26, 26, 25);
+    border-radius: 12px;
+    width: 100%;
+    overflow: hidden;
+    border: 3px solid var(--rosa2);
+    box-shadow: inset 0 0 20px rgba(255, 174, 216, 0.2);
+    position: relative;
+}
+
+.ipod__pantalla .video-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 0;
+}
+
+.ipod__pantalla .video-container iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.ipod__info { 
+    text-align: center;
+    width: 100%;
+}
+
+.ipod__info span {
+    font-family: 'Pixelify Sans', sans-serif;
+    font-size: 20px;
+    color: var(--rosa3);
+}
+
+.ipod__info p {
+    font-family: 'Pixelify Sans', sans-serif;
+    font-size: 20px;
+    color: var(--rosa3);
+    margin-bottom: 0;
+}
+
+.ipod__progreso {
+    width: 100%;
+    height: 6px;
+    background: var(--rosa1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.ipod__progreso-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--rosa2);
+    border-radius: 10px;
+    animation: progreso-ipod 210s linear forwards;
+}
+
+@keyframes progreso-ipod {
+    from { width: 0%;}
+    to { width: 100%;}
+}
+
+.ipod__controles {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.ipod__rueda {
+    width: 120px;
+    height: 120px;
+    background: var(--rosa1);
+    border-radius: 50%;
+    position: relative;
+    box-shadow: 
+    0 4px 10px var(--rosa2),
+    inset 0 2px 4px var(--rosa1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ipod__rueda-center {
+    width: 44px;
+    height: 44px;
+    background: var(--rosa2);
+    border-radius: 50%;
+    box-shadow: 
+    0 2px 6px var(--rosa1),
+    inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+    transition: all 0.2s ease;
+    color: white;
+    border: 2px solid rgba(255, 174, 216, 0.4);
+}
+
+.ipod__rueda-center:hover { 
+    transform: scale(1.08);
+    box-shadow: 0 0 15px var(--rosa2);
+}
+
+.ipod__rueda-center:focus-visible {
+    outline: 3px solid var(--rosa3);
+}
+
+.ipod__rueda-label {
+    position: absolute;
+    font-size: 9px;
+    font-weight: 700;
+    color: rgb(200, 100, 150);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.ipod__rueda-label.top    { font-family: 'Pixelify Sans', sans-serif; top: 10px; left: 50%; transform: translateX(-50%); }
+.ipod__rueda-label.bottom { bottom: 10px; left: 50%; transform: translateX(-50%); }
+.ipod__rueda-label.left   { left: 10px;   top: 50%;  transform: translateY(-50%); }
+.ipod__rueda-label.right  { right: 10px;  top: 50%;  transform: translateY(-50%); }
+
+.ipod__volumen { 
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.ipod__volumen span {
+    font-family: 'Pixelify Sans', sans-serif;
+    font-size: 15px;
+    color: var(--rosa3);
+}
+
+.ipod__volumen input[type="range"] {
+    flex: 1;
+    height: 4px;
+    appearance: none;
+    background: var(--rosa2);
+    border-radius: 10px;
+    outline: none;
+    cursor: pointer;
+    padding: 0;
+    border: none;
+}
+
+.ipod__volumen input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    background: var(--rosa2);
+    border-radius: 50%;
+    box-shadow: 0 0 6px var(--rosa2);
+    transition: transform 0.2s ease;
+}
+
+.ipod__volumen input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.3);
+}
+
+.icono-contacto {
+    background-color: transparent;
+    padding: 0;
+    display: inline-block;
+}
+
+.icono-contacto img {
+    max-width: 100px;
+    transition: all var(--transicion-base);
+}
+
+.icono-contacto:hover {
+    background-color: transparent;
+    transform: none;
+    box-shadow: none;
+}
+
+.icono-contacto:hover img{
+    transform: scale(1.1) rotate(5deg);
+}
+
+footer{
+    background: linear-gradient(135deg, rgb(255, 174, 216) 0%, rgb(255, 203, 230) 100%);
+    padding: 50px 20px;
+    text-align: center;
+    margin-top: 40px;
+    box-shadow: 0 -4px 15px rgba(255, 203, 230, 0.8);
+}
+
+
+.texto-footer{
+    font-size: 50px;
+    font-family: 'Sacramento', cursive;
+    color: var(--blanco);
+    text-shadow: 0 0 10px var(--rosa3);
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .contenedor-header{
+        flex-direction: column;
+        gap: 16px;
+    }
+    nav ul {
+        justify-content: center;
+    }
+    .fila-invertida {
+        flex-direction: column;
+    }
+    .fila{
+        flex-direction: column;
+    }
+    .columna{
+        min-width: 100%;
+    }
+    #home, #sobremi, #favoritos, #portafolio, #videos, #contacto {
+        padding: 20px;
+    }
+    .carrusel {
+        margin-left: -20px;
+        margin-right: -20px;
+        width: calc(100% + 40px);
+    }
+    .carrusel__nav{
+        padding: 0 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-isidora { font-size: 24px; }
+    h1 { font-size: 28px; }
+    h2 { font-size: 28px; }
+    
+    .texto-footer{
+        font-size: 32px;
+    }
+    nav ul li a {
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+}
